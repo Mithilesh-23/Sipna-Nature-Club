@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sipna Nature Club</title>
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+  <style>
+    /* Navbar */
+    .navbar {
+      background-color: #001a00;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      color: white !important;
+    }
+    .nav-link {
+      color: white !important;
+      margin-right: 10px;
+    }
+    .join-btn {
+      background-color: #28a745;
+      color: white !important;
+      border-radius: 20px;
+      padding: 8px 15px;
+    }
+    .join-btn:hover {
+      background-color: #218838;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      background: url("pexels-samandgos-709552.jpg") no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 15px;
+    }
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: bold;
+    }
+    .hero-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+    .hero-section p {
+      font-size: 1rem;
+      max-width: 700px;
+      margin: auto;
+    }
+    .hero-buttons .btn {
+      margin: 5px;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: bold;
+    }
+    .btn-mission {
+      background: #28a745;
+      color: white;
+    }
+    .btn-mission:hover {
+      background: #218838;
+    }
+    .btn-ecothon {
+      background: #ffc107;
+      color: black;
+    }
+    .btn-ecothon:hover {
+      background: #e0a800;
+      color: white;
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 20px;
+      font-size: 2rem;
+      color: white;
+      animation: bounce 2s infinite;
+      z-index: 2;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+
+
+
+    /* about section  */
+    /* Section */
+    .about-section {
+      padding: 90px 0;
+      position: relative;
+      z-index: 1;
+            background: linear-gradient(135deg, #0b1f16 0%, #082f21 50%, #053d2b 100%);
+      color: #f8f9fa;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glass effect card */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: 18px;
+      padding: 28px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    }
+
+    .glass-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 12px 25px rgba(0, 255, 128, 0.3);
+    }
+
+    .text-warning {
+      color: #ffc107 !important;
+    }
+
+    .about-icons .p-4 {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      transition: all 0.3s ease;
+    }
+
+    .about-icons .p-4:hover {
+      transform: scale(1.1) rotate(2deg);
+      box-shadow: 0 8px 25px rgba(0, 255, 128, 0.3);
+    }
+
+    /* Floating glow effect */
+    .glow-text {
+      text-shadow: 0 0 8px rgba(0, 255, 128, 0.8), 0 0 16px rgba(0, 255, 128, 0.6);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      h2, h3 { font-size: 1.3rem; }
+      .glass-card { padding: 18px; }
+    }
+
+
+
+
+
+
+      
+    #events{
+      background: linear-gradient(135deg, #0f241a, #0c1a14, #07110c);
+      color: #e5f5e0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* Section Title */
+    .section-title {
+      color: #e5f5e0;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    /* Glassmorphic Event Card */
+    .event-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      backdrop-filter: blur(12px);
+      transition: all 0.4s ease-in-out;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      height: 100%;
+    }
+
+    .event-card:hover {
+      transform: translateY(-12px) scale(1.03);
+      box-shadow: 0 10px 28px rgba(0, 255, 150, 0.5);
+      border-color: #ffd700;
+    }
+
+    /* Image */
+    .event-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      transition: transform 0.5s ease;
+    }
+
+    .event-card:hover .event-img {
+      transform: scale(1.05);
+    }
+
+    /* Body */
+    .event-body {
+      padding: 20px;
+    }
+
+    .event-body h5 {
+      font-weight: 700;
+      color: #ffd700;
+    }
+
+    .event-body p {
+      color: #e5f5e0;
+      font-size: 15px;
+    }
+
+    /* Badges */
+    .badge-custom {
+      margin: 3px;
+      font-size: 12px;
+      background-color: rgba(31, 111, 74, 0.9);
+      color: #fff;
+      border-radius: 50px;
+      padding: 6px 14px;
+    }
+
+
+
+   .section-contact {
+      background: linear-gradient(135deg, #001a0e, #00331c);
+      color: #e6ffe6;
+      font-family: "Poppins", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Section Titles */
+    .section-title {
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .section-title h2 {
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: #ffc107;
+    }
+    .section-title p {
+      font-size: 1.1rem;
+      color: #cfead0;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      background: #052615;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.4s ease;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.4);
+    }
+    .contact-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      background: #0c3b24;
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.6);
+    }
+    .contact-card i {
+      font-size: 40px;
+      margin-bottom: 15px;
+      color: #ffc107;
+    }
+    .contact-card h5 {
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .contact-card p {
+      font-size: 15px;
+    }
+
+    /* Community Box */
+    .community-box {
+      background: linear-gradient(135deg, #137f4b, #0d5c35);
+      padding: 40px;
+      border-radius: 20px;
+      color: #fff;
+      text-align: center;
+      box-shadow: 0px 6px 20px rgba(0,0,0,0.4);
+    }
+    .community-box h4 {
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .btn-yellow {
+      background: #ffc107;
+      border-radius: 30px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .btn-yellow:hover {
+      background: #e0a800;
+      color: white;
+    }
+    .btn-outline-light {
+      border-radius: 30px;
+      margin-bottom: 12px;
+      font-weight: bold;
+    }
+
+    /* Make Difference */
+    .make-difference {
+      background: #052615;
+      border-radius: 20px;
+      padding: 60px 30px;
+      text-align: center;
+      margin-top: 60px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.5);
+    }
+    .make-difference h3 {
+      font-weight: bold;
+      margin-bottom: 20px;
+      color: #ffc107;
+    }
+    .btn-member {
+      background: #28a745;
+      border-radius: 30px;
+      padding: 12px 28px;
+      font-weight: bold;
+      color: white;
+      margin: 5px;
+    }
+    .btn-member:hover {
+      background: #218838;
+    }
+    .btn-partner {
+      background: #ffc107;
+      border-radius: 30px;
+      padding: 12px 28px;
+      font-weight: bold;
+      margin: 5px;
+    }
+    .btn-partner:hover {
+      background: #e0a800;
+      color: white;
+    }
+    .section-title1 {
+      color: #e5f5e0;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+.background{
+  position: absolute;
+  top:0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: scale(1.2);
+  
+
+
+}
+
+  </style>
+
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/leaf.png" width="30" height="30" class="me-2">
+        Sipna Nature Club
+      </a>
+      <span class="text-warning ms-2">Since 2013</span>
+
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav align-items-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="#committee">Committee</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="btn join-btn" href="#">Join ECOTHON</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+   <section class="main">
+  <section class="hero-section">
+
+    <div class="hero-content" data-aos="zoom-in">
+      <div class="mb-3">
+        <img src="nature_logo.jpeg" alt="Sipna Nature Club Logo" class="hero-logo">
+      </div>
+      <h1>Sipna Nature Club</h1>
+      <h3>Nurturing Nature, Inspiring Innovation</h3>
+      <p>
+        Since 2013 – Protecting, Preserving, Promoting Green Futures through environmental 
+        awareness, innovation, and cultural inclusiveness.
+      </p>
+      <div class="hero-buttons">
+        <a href="#about" class="btn btn-mission">About Our Mission</a>
+        <a href="#events" class="btn btn-ecothon">Explore Our Event</a>
+      </div>
+      <p class="mt-3 text-white">One of the oldest government-certified clubs at Sipna College</p>
+    </div>
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator">
+      <i class="bi bi-mouse"></i>
+    </div>
+  </section>
+  </section>
+
+<section id="about" class="about-section">
+  <div class="container">
+
+    <!-- Title -->
+    <div class="text-center mb-5" data-aos="zoom-in" data-aos-duration="1000">
+      <span class="badge bg-success rounded-pill px-3 py-2 shadow">Since 2013</span>
+      <h2 class="mt-3 fw-bold text-white glow-text">About Sipna Nature Club</h2>
+      <p class="lead text-muted">
+        One of the oldest and most respected government-certified clubs at Sipna College,<br>
+        dedicated to environmental protection, innovation, and cultural inclusiveness.
+      </p>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="row g-4 align-items-stretch">
+      <!-- Mission -->
+      <div class="col-md-7" data-aos="fade-right" data-aos-duration="1200">
+        <div class="glass-card h-100">
+          <h3 class="fw-bold mb-4 text-warning">Our Mission</h3>
+          <ul class="list-unstyled">
+            <li class="mb-3">
+              <span class="fw-bold text-warning">● Environmental Awareness:</span>
+              Spreading consciousness about nature protection and sustainable living.
+            </li>
+            <li class="mb-3">
+              <span class="fw-bold text-warning">● Innovation Through Hackathons:</span>
+              Creating solutions via ECOTHON and other events.
+            </li>
+            <li>
+              <span class="fw-bold text-warning">● Cultural Inclusiveness:</span>
+              Building a diverse community for environmental and social causes.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Vision -->
+      <div class="col-md-5" data-aos="fade-left" data-aos-duration="1200">
+        <div class="glass-card h-100 d-flex flex-column justify-content-center">
+          <h3 class="fw-bold mb-3 text-warning">Our Vision</h3>
+          <p class="fst-italic">
+            "Building a sustainable community that protects our Earth while fostering innovation, creativity, 
+            and social responsibility among students and society."
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="text-center mt-5">
+      <div class="row text-center about-icons">
+        <div class="col-md-3 col-6 mb-4" data-aos="flip-left" data-aos-delay="100">
+          <div class="p-4">
+            <i class="bi bi-award fs-1 text-success mb-3"></i>
+            <h5 class="fw-bold text-white">Certified</h5>
+            <p class="small text-light">Recognized since 2015</p>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-6 mb-4" data-aos="flip-left" data-aos-delay="200">
+          <div class="p-4">
+            <i class="bi bi-people fs-1 text-success mb-3"></i>
+            <h5 class="fw-bold text-white">12 Years Strong</h5>
+            <p class="small text-light">Sustainable growth & impact</p>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-6 mb-4" data-aos="flip-left" data-aos-delay="300">
+          <div class="p-4">
+            <i class="bi bi-lightbulb fs-1 text-success mb-3"></i>
+            <h5 class="fw-bold text-white">Innovation Hub</h5>
+            <p class="small text-light">ECOTHON Hackathon & Projects</p>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-6 mb-4" data-aos="flip-left" data-aos-delay="400">
+          <div class="p-4">
+            <i class="bi bi-heart fs-1 text-success mb-3"></i>
+            <h5 class="fw-bold text-white">Community First</h5>
+            <p class="small text-light">Family-like culture & service</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4" data-aos="fade-up" data-aos-duration="1200">
+        <h3 class="fw-bold text-white glow-text">Join Our Green Revolution</h3>
+        <p class="text-light mt-2">
+          From freshers to experienced members — everyone gets opportunities 
+          in decoration, technical work, volunteering, publicity, competitions, 
+          and awareness campaigns. Together we protect the Earth 🌍.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Events Section -->
+  <section id="events" class="py-5">
+    <div class="container" data-aos="fade-up">
+
+      <!-- Heading -->
+      <h2 class=" section-title mt-3 fw-bold text-white glow-text">Our Events & Activities</h2>
+
+      <p class="text-center text-light lead mx-auto mb-5" style="max-width: 800px;" data-aos="fade-up" data-aos-delay="150">
+        From hackathons to cultural celebrations, we create meaningful experiences that connect community with environmental consciousness.
+      </p>
+
+      <!-- Row 1 -->
+      <div class="row g-4">
+        <!-- ECOTHON -->
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="100">
+          <div class="event-card h-100">
+            <img src="ecothon.jpg" alt="ECOTHON" class="event-img">
+            <div class="event-body">
+              <h5>🏆 ECOTHON</h5>
+              <p>Environmental Hackathon with teams of 1-5 tackling real-world challenges. Prize pool of ₹1,00,000 with industry collaborations.</p>
+              <span class="badge-custom">Hackathon</span>
+              <span class="badge-custom">₹1L Prize</span>
+              <span class="badge-custom">Innovation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vasundhara -->
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="200">
+          <div class="event-card h-100">
+            <img src="vasundhara.png" alt="Vasundhara" class="event-img">
+            <div class="event-body">
+              <h5>🎶 Vasundhara</h5>
+              <p>Cultural celebration where students showcase talents in dance, singing, drama, and comedy.</p>
+              <span class="badge-custom">Cultural</span>
+              <span class="badge-custom">Talent Show</span>
+              <span class="badge-custom">Community</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vrukshasanjivani -->
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="300">
+          <div class="event-card h-100">
+            <img src="vrukshasanjivani.jpg" alt="Tree Distribution" class="event-img">
+            <div class="event-body">
+              <h5>🌱 Vrukshasanjivani</h5>
+              <p>101 trees distributed and nurtured for 3 years to create long-term environmental impact.</p>
+              <span class="badge-custom">Plantation</span>
+              <span class="badge-custom">101 Trees</span>
+              <span class="badge-custom">3-Year Care</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="row g-4 mt-2">
+        <!-- Tree Plantation -->
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="400">
+          <div class="event-card h-100">
+            <img src="treeplantation.png" alt="Plantation" class="event-img">
+            <div class="event-body">
+              <h5>🌿 Tree Plantation Drives</h5>
+              <p>Large-scale plantation campaigns with active student participation and awareness creation.</p>
+              <span class="badge-custom">Awareness</span>
+              <span class="badge-custom">Sustainability</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cleanliness Drive -->
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="500">
+          <div class="event-card h-100">
+            <img src="clean.jpg" alt="Cleanliness" class="event-img">
+            <div class="event-body">
+              <h5>🧹 Cleanliness Drive</h5>
+              <p>Special drive on Gandhi Jayanti focusing on swachhata and campus beautification.</p>
+              <span class="badge-custom">Awareness</span>
+              <span class="badge-custom">Clean India</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Street Plays -->
+        <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="600">
+          <div class="event-card h-100">
+            <img src="cycle.jpg" alt="Street Plays" class="event-img">
+            <div class="event-body">
+              <h5>🎭 Street Plays</h5>
+              <p>Street plays to spread awareness about social and environmental issues.</p>
+              <span class="badge-custom">Drama</span>
+              <span class="badge-custom">Awareness</span>
+            </div>
+          </div>
+        </div>
+
+
+                  <!-- Row 3 -->
+      <div class="row g-4">
+  <!-- Yogathon -->
+  <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="100">
+    <div class="event-card h-100">
+      <img src="yogathon.png" alt="ECOTHON" class="event-img">
+      <div class="event-body">
+        <h5>Yogathon</h5>
+        <p>A Yoga Event under District Eco SDG Championship.
+          remarkable event that promoted physical and mental well-being in the context of environmental sustainability
+        </p>
+        <span class="badge-custom">Yoga</span>
+        <span class="badge-custom">Health</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- World environment day  -->
+  <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="200">
+    <div class="event-card h-100">
+      <img src="worldEnvironmentDay.png" alt="Vasundhara" class="event-img">
+      <div class="event-body">
+        <h5> 🌱 World Environment Day campaigns</h5>
+        <p>Spreading awareness and celebrating nature through vibrant activities.</p>
+        <span class="badge-custom">Cultural</span>
+        <span class="badge-custom">Talent Show</span>
+        <span class="badge-custom">Community</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Green sale counter -->
+  <div class="col-md-6 col-lg-4" data-aos="zoom-in-up" data-aos-delay="300">
+    <div class="event-card h-100">
+      <img src="green_sale_counter.png" alt="Tree Distribution" class="event-img">
+      <div class="event-body">
+        <h5> Green Sales Counter</h5>
+        <p>Promoting sustainability by distributing and nurturing trees.</p>
+        <span class="badge-custom">Plantation</span>
+        <span class="badge-custom">101 Trees</span>
+        <span class="badge-custom">3-Year Care</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+        
+      </div>
+
+    </div>
+
+
+
+  </section>
+
+
+
+
+
+
+
+
+  <!-- Committee Section -->
+  <section class="text-center py-5" id="committee">
+    <div class="d-inline-block bg-success px-4 py-1 rounded-pill text-white mb-3">
+      Leadership Team
+    </div>
+    <h2 class="fw-bold mb-3">Committee Members</h2>
+    <p class="text-muted mx-auto mb-5" style="max-width: 700px;">
+      Meet the dedicated team leading Sipna Nature Club's mission of environmental protection and community building.
+    </p>
+
+    <!-- Cards Grid -->
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- President Card -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <img src="mithilesh-removebg-preview (2).png" alt="President" class="w-100 h-100 object-fit-cover">
+              </div>
+              <h5 class="mt-3 fw-bold">Mithilesh Dhandale</h5>
+              <p class="text-warning mb-1">President</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vice President -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <img src="images/commiteeImg/harsh.jpg" alt="Vice President" class="w-100 h-100 object-fit-cover">
+              </div>
+              <h5 class="mt-3 fw-bold">Harsh Bramhan</h5>
+              <p class="text-warning mb-1">Vice President</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secretary -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <!-- <img src="mithilesh-removebg-preview (2).png" alt="Secretary" class="w-100 h-100 object-fit-cover"> -->
+              </div>
+              <h5 class="mt-3 fw-bold">Harsh Saurkar</h5>
+              <p class="text-warning mb-1">Secretary</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tresurer -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up-right" data-aos-delay="200">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <img src="images/commiteeImg/rutuja.jpg" alt="President" class="w-100 h-100 object-fit-cover">
+              </div>
+              <h5 class="mt-3 fw-bold">Rutuja Tupatkar</h5>
+              <p class="text-warning mb-1">Treasurer</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Head -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <!-- <img src="mithilesh-removebg-preview (2).png" alt="Vice President" class="w-100 h-100 object-fit-cover"> -->
+              </div>
+              <h5 class="mt-3 fw-bold">Shivam Adhau</h5>
+              <p class="text-warning mb-1">Technical Head</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social Media Head -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <img src="images/commiteeImg/neerja.jpg" alt="Secretary" class="w-100 h-100 object-fit-cover">
+              </div>
+              <h5 class="mt-3 fw-bold">Niraja Deole</h5>
+              <p class="text-warning mb-1">Social Media Head</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--Cheif Executive Head -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="500">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <!-- <img src="mithilesh-removebg-preview (2).png" alt="Chief Secretary" class="w-100 h-100 object-fit-cover"> -->
+              </div>
+              <h5 class="mt-3 fw-bold">Om Misalkar</h5>
+              <p class="text-warning mb-1">Cheif Executive Head</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pro -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up-left" data-aos-delay="500">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <!-- <img src="mithilesh-removebg-preview (2).png" alt="Chief Secretary" class="w-100 h-100 object-fit-cover"> -->
+              </div>
+              <h5 class="mt-3 fw-bold">Atharva Thawkar</h5>
+              <p class="text-warning mb-1">PRO</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+         <!-- Executive Member -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up-right" data-aos-delay="200">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <!-- <img src="mithilesh-removebg-preview (2).png" alt="President" class="w-100 h-100 object-fit-cover"> -->
+              </div>
+              <h5 class="mt-3 fw-bold">Akot</h5>
+              <p class="text-warning mb-1">Executive Member</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!--  Executive Member -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <!-- <img src="mithilesh-removebg-preview (2).png" alt="Vice President" class="w-100 h-100 object-fit-cover"> -->
+              </div>
+              <h5 class="mt-3 fw-bold">Minal Bhatkar</h5>
+              <p class="text-warning mb-1">Executive Member</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive Member -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <!-- <img src="mithilesh-removebg-preview (2).png" alt="Secretary" class="w-100 h-100 object-fit-cover"> -->
+              </div>
+              <h5 class="mt-3 fw-bold">Shruti Wagh</h5>
+              <p class="text-warning mb-1">Executive Member</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive Member -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up-left" data-aos-delay="500">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <!-- <img src="mithilesh-removebg-preview (2).png" alt="Chief Secretary" class="w-100 h-100 object-fit-cover"> -->
+              </div>
+              <h5 class="mt-3 fw-bold">Sanskar Kolhe</h5>
+              <p class="text-warning mb-1">Executive Member</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+<!-- Executive Member -->
+        <div class="col-sm-6 col-lg-3" data-aos="fade-up-left" data-aos-delay="500">
+          <div class="card bg-dark text-white shadow-lg border-0 h-100 card-hover">
+            <div class="card-body text-center">
+              <div class="mx-auto rounded-circle overflow-hidden border border-4 border-success shadow-lg" style="width: 120px; height: 120px;">
+                <!-- <img src="mithilesh-removebg-preview (2).png" alt="Chief Secretary" class="w-100 h-100 object-fit-cover"> -->
+              </div>
+              <h5 class="mt-3 fw-bold">Shravani Ghogre</h5>
+              <p class="text-warning mb-1">Executive Member</p>
+              <span class="badge bg-secondary mb-3">Leadership</span>
+              <div class="d-flex justify-content-center gap-3 fs-5">
+                <a href="#"><i class="bi bi-envelope text-white"></i></a>
+                <a href="#"><i class="bi bi-linkedin text-white"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </section>
+
+
+  <style>
+    /* Card Hover Effect */
+    .card-hover {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+
+
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Contact Header -->
+   <section class="section-contact" id="contact">
+  <section class="section-title" data-aos="fade-down">
+    <h2 class=" section-title1 mt-3 fw-bold text-white glow-text">Contact Us</h2>
+    <p>Ready to join our green revolution? Have questions about our events?<br>We’d love to hear from you!</p>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="container pb-5">
+    <div class="row g-4">
+
+      <!-- Left Side -->
+      <div class="col-lg-7">
+        <div class="row g-4">
+
+          <!-- Email -->
+          <div class="col-md-6">
+            <div class="contact-card" data-aos="flip-left">
+              <i class="fa-solid fa-envelope"></i>
+              <h5>Email</h5>
+              <p>sipnanaturesclub@gmail.com</p>
+            </div>
+          </div>
+
+          <!-- LinkedIn -->
+          <div class="col-md-6">
+            <div class="contact-card" data-aos="flip-right" data-aos-delay="100">
+              <i class="fab fa-linkedin text-primary"></i>
+              <h5>LinkedIn</h5>
+              <p>Sipna Nature Club</p>
+            </div>
+          </div>
+
+          <!-- Instagram -->
+          <div class="col-md-6">
+            <div class="contact-card" data-aos="flip-up" data-aos-delay="200">
+              <i class="fab fa-instagram text-danger"></i>
+              <h5>Instagram</h5>
+              <p>@sipnanatureclub</p>
+            </div>
+          </div>
+
+          <!-- YouTube -->
+          <div class="col-md-6">
+            <div class="contact-card" data-aos="flip-down" data-aos-delay="300">
+              <i class="fab fa-youtube text-danger"></i>
+              <h5>YouTube</h5>
+              <p>Sipna Nature Club</p>
+            </div>
+          </div>
+
+          <!-- Visit Us -->
+          <div class="col-12">
+            <div class="contact-card" data-aos="zoom-in" data-aos-delay="400">
+              <i class="fa-solid fa-location-dot text-success"></i>
+              <h5>Visit Us</h5>
+              <p>Sipna College of Engineering & Technology <br>Amravati, Maharashtra, India</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Side: Community -->
+      <div class="col-lg-5">
+        <div class="community-box" data-aos="fade-left">
+          <h4>🌍 Join Our Community</h4>
+          <p>
+            Be part of Maharashtra's most active environmental community. 
+            Connect with like-minded individuals passionate about nature and innovation.
+          </p>
+          <button class="btn btn-yellow w-100"><i class="fa-solid fa-envelope"></i> Send Us a Message</button>
+          <button class="btn btn-outline-light w-100"><i class="fab fa-linkedin"></i> Follow on LinkedIn</button>
+          <button class="btn btn-outline-light w-100"><i class="fab fa-instagram"></i> Follow on Instagram</button>
+          <hr>
+          <button class="btn btn-yellow w-100">🌱 ECOTHON 5.0 Coming Soon</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Make a Difference Section -->
+  <section class="container">
+    <div class="make-difference" data-aos="zoom-in-up">
+      <h3>Ready to Make a Difference?</h3>
+      <p>
+        Whether you're a student looking to contribute to environmental causes, an organization seeking collaboration,
+        or someone passionate about sustainability, we welcome you to join our mission.
+      </p>
+      <button class="btn btn-member"><i class="fa-solid fa-user-plus"></i> <a href="https://forms.gle/j6xeuMwGncjoJUuk6">Join as Member</a></button>
+      <button class="btn btn-partner"><i class="fa-solid fa-handshake"></i> Partner With Us</button>
+    </div>
+  </section>
+</section>
+
+
+
+  <style>
+    /* Card Hover Effect */
+    .card-hover {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+
+
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1200, once: false, mirror: true });
+  </script>
+</body>
+</html>
